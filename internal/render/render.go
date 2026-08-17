@@ -99,6 +99,9 @@ func Threading(d *draft.Draft) string {
 // says so when the draft has none.
 func Coloured(c *weave.Cloth, d *draft.Draft) (string, error) {
 	warp, weft := d.WarpColours(), d.WeftColours()
+	if warp == nil || weft == nil {
+		return "", fmt.Errorf("%s names no colour order, so it can only be drawn as structure", d.Name)
+	}
 	marks, legend := palette(append(warp.Colours(), weft.Colours()...))
 	var b strings.Builder
 	fmt.Fprintf(&b, "cloth     %s\n", c.Name)
